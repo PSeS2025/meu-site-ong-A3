@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ONG Esperança</title>
+  
+  <link rel="icon" href="img/favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+
+  <!-- Alpine.js para interatividade do menu -->
+  <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+</head>
+<body>
+  <header x-data="{ open: false }" class="header">
+    <h1>ONG Esperança</h1>
+    <p>Transformando vidas através da solidariedade</p>
+
+    <!-- Botão Hamburger -->
+    <button 
+      @click="open = !open" 
+      :aria-expanded="open.toString()" 
+      class="menu-toggle"
+      aria-label="Abrir menu"
+    >
+      ☰
+    </button>
+
+    <!-- Menu -->
+    <nav :class="{ 'active': open }" class="menu">
+      <a href="#/" @click="open = false" data-nav>Home</a>
+      <a href="#/sobre" @click="open = false" data-nav>Sobre</a>
+      <a href="#/doacoes" @click="open = false" data-nav>Doações</a>
+      <a href="#/voluntariado" @click="open = false" data-nav>Voluntariado</a>
+      <a href="#/contato" @click="open = false" data-nav>Contato</a>
+    </nav>
+  </header>
+
+  <main id="app" role="main" tabindex="-1">
+    <!-- content injected here -->
+  </main>
+
+  <footer>
+    <p>&copy; 2025 ONG Esperança - Todos os direitos reservados.</p>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+  <noscript><p>Ative o JavaScript para visualizar este site corretamente.</p></noscript>
+</body>
+</html>
